@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+
+@theme {
+  --color-primary: #5f6fff;
+  --grid-cols-auto: repeat(auto-fill, minmax(200px, 1fr));
+  --grid-cols-layout: 200px 1fr 200px;
+}
+
+/* create a wildcard utility that maps grid-cols-* to theme tokens */
+@utility grid-cols-* {
+  /* --value resolves the matching --grid-cols-<key> token */
+  grid-template-columns: --value(--grid-cols-*);
+}
+
+
+.active hr{
+  @apply block
+}
+
+::-webkit-scrollbar{
+  @apply hidden
+}
